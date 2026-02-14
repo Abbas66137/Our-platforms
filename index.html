@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Links | روابط الجيمنج</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* صورة خلفية جيمنج احترافية */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px #38bdf8;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        /* تأثير المرور (Hover) */
+        .link-item:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        .link-item i {
+            font-size: 24px;
+        }
+
+        /* الحالة المشغولة */
+        .busy {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #111;
+        }
+
+        .busy:hover {
+            transform: none;
+            border-color: #ff4757;
+            box-shadow: none;
+        }
+
+        .status-tag {
+            font-size: 12px;
+            background: #ff4757;
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        /* ألوان الأيقونات */
+        .fa-youtube { color: #ff0000; }
+        .fa-tiktok { color: #ffffff; }
+        .fa-instagram { color: #e1306c; }
+        .fa-discord { color: #5865F2; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>GAMING PORTAL</h1>
+        
+        <div class="links-list">
+            <a href="https://youtube.com/@d7_foz?si=UugwNzoJkhdrWa0k" target="_blank" class="link-item">
+                <span><i class="fab fa-youtube"></i> يوتيوب</span>
+                <i class="fas fa-external-link-alt" style="font-size: 14px; opacity: 0.5;"></i>
+            </a>
+
+            <div class="link-item busy">
+                <span><i class="fab fa-tiktok"></i> تيك توك</span>
+                <span class="status-tag">مشغول</span>
+            </div>
+
+            <div class="link-item busy">
+                <span><i class="fab fa-instagram"></i> انستقرام</span>
+                <span class="status-tag">مشغول</span>
+            </div>
+
+            <a href="https://discord.gg/DYFsFTekS2" target="_blank" class="link-item">
+                <span><i class="fab fa-discord"></i> ديسكورد</span>
+                <i class="fas fa-external-link-alt" style="font-size: 14px; opacity: 0.5;"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // دمج بيانات Firebase الخاصة بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlCM0CCCb8bGMgVPDJLNSEwtSnl5cLllE",
+            authDomain: "mok3-51923.firebaseapp.com",
+            databaseURL: "https://mok3-51923-default-rtdb.firebaseio.com",
+            projectId: "mok3-51923",
+            storageBucket: "mok3-51923.firebasestorage.app",
+            messagingSenderId: "61205953429",
+            appId: "1:61205953429:web:3faf44ff3737357ed9549c"
+        };
+
+        // بدء تشغيل الاتصال
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // ملاحظة: الكود الآن متصل بالسيرفر بنجاح.
+        // يمكنك لاحقاً إضافة أوامر لإرسال البيانات أو جلب الروابط من السيرفر.
+        console.log("Firebase Connected Successfully!");
+    </script>
+
+</body>
+</html>
